@@ -1,0 +1,36 @@
+{
+  "name": "enterprise-graphrag",
+  "version": "1.0.0",
+  "description": "Hybrid GraphRAG platform combining Neo4j Knowledge Graph, Pinecone Vector Search, Entity Resolution, Cypher Safety Validation, and Retrieval Evals",
+  "type": "module",
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "dev:api": "node src/index.js",
+    "dev:web": "npm --workspace=web run dev",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "build:web": "npm --workspace=web run build",
+    "index": "node src/cli/indexDocs.js",
+    "query": "node src/cli/queryCli.js",
+    "eval": "node src/eval/runEval.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@langchain/core": "^1.1.19",
+    "@langchain/google-genai": "^2.1.15",
+    "@pinecone-database/pinecone": "^5.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.0",
+    "neo4j-driver": "^6.0.1",
+    "pdf-parse": "^1.1.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "vitest": "^2.1.1"
+  }
+}
